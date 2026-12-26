@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your FRITZ!Box mesh",
+        "description": "Use a FRITZ!Box user with App or Phone rights. Credentials stay in Home Assistant.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password",
+          "port": "TR-064 port",
+          "use_tls": "Use TLS",
+          "verify_ssl": "Verify TLS certificate"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect your FRITZ!Box mesh",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password",
+          "port": "TR-064 port",
+          "use_tls": "Use TLS",
+          "verify_ssl": "Verify TLS certificate"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not read the mesh topology. Check host, port and TR-064 access.",
+      "invalid_auth": "Login failed or the user lacks App/Phone rights."
+    },
+    "abort": {
+      "already_configured": "This mesh is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mesh Atlas options",
+        "data": {
+          "poll_interval": "Poll interval (seconds)",
+          "selected_clients": "Clients with device tracker entities",
+          "show_offline": "Show offline clients on the card"
+        }
+      }
+    }
+  }
+}

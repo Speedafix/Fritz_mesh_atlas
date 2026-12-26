@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FRITZ!Box-Mesh verbinden",
+        "description": "FRITZ!Box-Benutzer mit App- oder Telefonrechten verwenden. Zugangsdaten bleiben in Home Assistant.",
+        "data": {
+          "host": "Host",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "port": "TR-064-Port",
+          "use_tls": "TLS verwenden",
+          "verify_ssl": "TLS-Zertifikat prüfen"
+        }
+      },
+      "reauth_confirm": {
+        "title": "FRITZ!Box-Mesh erneut verbinden",
+        "data": {
+          "host": "Host",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "port": "TR-064-Port",
+          "use_tls": "TLS verwenden",
+          "verify_ssl": "TLS-Zertifikat prüfen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Mesh-Topologie konnte nicht gelesen werden. Host, Port und TR-064-Zugriff prüfen.",
+      "invalid_auth": "Anmeldung fehlgeschlagen oder Benutzer hat keine App-/Telefonrechte."
+    },
+    "abort": {
+      "already_configured": "Dieses Mesh ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mesh-Atlas-Optionen",
+        "data": {
+          "poll_interval": "Abfrageintervall (Sekunden)",
+          "selected_clients": "Clients mit Device-Tracker-Entitäten",
+          "show_offline": "Offline-Clients auf der Karte zeigen"
+        }
+      }
+    }
+  }
+}
