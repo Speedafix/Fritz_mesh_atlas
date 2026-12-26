@@ -1,0 +1,13 @@
+{
+  "domain": "mesh_atlas",
+  "name": "Mesh Atlas",
+  "codeowners": ["@Speedafix"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/Speedafix/Fritz_mesh_atlas",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Speedafix/Fritz_mesh_atlas/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
