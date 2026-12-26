@@ -137,6 +137,37 @@ class MeshTopology:
     def weak_clients(self) -> list[MeshClient]:
         return [client for client in self.clients if client.quality == "weak"]
 
+    def as_card_dict(self) -> dict[str, Any]:
+        """Compact payload for state attributes (16 KB HA limit).
+
+        Clients/nodes are positional lists; the card expands them.
+        Client: id,name,connected,node_id,node_name,type,band,channel,
+        ssid,rx,tx,signal,quality,mac,ips
+        Node: id,name,model,firmware,role,client,wifi,lan,weak,uplink
+        """
+        return {
+            "master_name": self.master_name,
+            "nodes": [
+                [n.id, n.name, n.model, n.firmware, n.role, n.client_count,
+                 n.wifi_count, n.lan_count, n.weak_count, n.uplink]
+                for n in self.nodes
+            ],
+            "clients": [
+                [c.id, c.name, c.connected, c.node_id, None,
+                 c.connection_type, c.band, c.channel, c.ssid, c.rx_mbps,
+                 c.tx_mbps, c.signal_dbm, c.quality, None, c.ip_addresses]
+                for c in self.clients
+            ],
+            "counts": {
+                "nodes": len(self.nodes),
+                "clients": len(self.clients),
+                "connected": len(self.connected_clients),
+                "weak": len(self.weak_clients),
+                "wifi": sum(1 for c in self.connected_clients if c.connection_type == "WLAN"),
+                "lan": sum(1 for c in self.connected_clients if c.connection_type == "LAN"),
+            },
+        }
+
     def as_dict(self) -> dict[str, Any]:
         return {
             "schema_version": self.schema_version,

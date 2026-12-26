@@ -8,25 +8,39 @@ from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+import homeassistant.helpers.config_validation as cv
 
-from .const import CARD_URL, CARD_VERSION, PLATFORMS
+from .const import CARD_URL, CARD_VERSION, DOMAIN, PLATFORMS
 from .coordinator import MeshAtlasCoordinator
 
 type MeshAtlasConfigEntry = ConfigEntry[MeshAtlasCoordinator]
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
-async def async_setup(hass: HomeAssistant, config: dict) -> bool:
-    """Register the bundled Lovelace card once."""
+_CARD_REGISTERED = "mesh_atlas_card_registered"
+
+
+async def _async_register_card(hass: HomeAssistant) -> None:
+    """Register the bundled Lovelace card exactly once."""
+    if hass.data.get(_CARD_REGISTERED):
+        return
     card_path = Path(__file__).parent / "www" / "mesh-atlas-card.js"
     await hass.http.async_register_static_paths(
         [StaticPathConfig(CARD_URL, str(card_path), cache_headers=False)]
     )
     add_extra_js_url(hass, f"{CARD_URL}?v={CARD_VERSION}")
+    hass.data[_CARD_REGISTERED] = True
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Register the bundled Lovelace card once."""
+    await _async_register_card(hass)
     return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: MeshAtlasConfigEntry) -> bool:
     """Set up Mesh Atlas from a config entry."""
+    await _async_register_card(hass)
     coordinator = MeshAtlasCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator

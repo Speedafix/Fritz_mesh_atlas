@@ -50,7 +50,24 @@ class MeshAtlasCard extends HTMLElement {
   }
 
   _topology() {
-    return this._hass?.states?.[this._config.entity]?.attributes?.topology || null;
+    const raw = this._hass?.states?.[this._config.entity]?.attributes?.topology || null;
+    if (!raw) return null;
+    if (!Array.isArray(raw.clients?.[0]) && !Array.isArray(raw.nodes?.[0])) return raw;
+    const nodes = (raw.nodes || []).map((n) => Array.isArray(n) ? {
+      id: n[0], name: n[1], model: n[2], firmware: n[3], role: n[4],
+      client_count: n[5], wifi_count: n[6], lan_count: n[7], weak_count: n[8], uplink: n[9],
+    } : n);
+    const nodeNames = Object.fromEntries(nodes.map((n) => [n.id, n.name]));
+    return {
+      ...raw,
+      nodes,
+      clients: (raw.clients || []).map((c) => Array.isArray(c) ? {
+        id: c[0], name: c[1], connected: c[2], node_id: c[3], node_name: c[4] || nodeNames[c[3]] || null,
+        connection_type: c[5], band: c[6], channel: c[7], ssid: c[8],
+        rx_mbps: c[9], tx_mbps: c[10], signal_dbm: c[11], quality: c[12],
+        mac: c[13] || c[0], ip_addresses: c[14] || [],
+      } : c),
+    };
   }
 
   _clients(topology) {
@@ -233,8 +250,8 @@ class MeshAtlasCardEditor extends HTMLElement {
   }
 }
 
-customElements.define("mesh-atlas-card", MeshAtlasCard);
-customElements.define("mesh-atlas-card-editor", MeshAtlasCardEditor);
+if (!customElements.get("mesh-atlas-card")) customElements.define("mesh-atlas-card", MeshAtlasCard);
+if (!customElements.get("mesh-atlas-card-editor")) customElements.define("mesh-atlas-card-editor", MeshAtlasCardEditor);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "mesh-atlas-card",

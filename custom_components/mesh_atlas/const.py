@@ -11,4 +11,4 @@ DEFAULT_HOST = "fritz.box"
 DEFAULT_PORT = 49000
 DEFAULT_POLL_INTERVAL = 60
 CARD_URL = "/mesh_atlas/mesh-atlas-card.js"
-CARD_VERSION = "0.1.0"
+CARD_VERSION = "0.1.2"
