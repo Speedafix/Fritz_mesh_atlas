@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Mesh Atlas preview</title>
+<style>body{font-family:system-ui;background:#0f172a;color:#e2e8f0;margin:24px;--primary-color:#38bdf8;--primary-text-color:#e2e8f0;--secondary-text-color:#94a3b8;--divider-color:#334155;--card-background-color:#1e293b;--ha-card-background:#1e293b}ha-card{display:block}</style>
+<mesh-atlas-card id="card"></mesh-atlas-card>
+<script src="../custom_components/mesh_atlas/www/mesh-atlas-card.js"></script>
+<script>
+const topology={master_name:"FRITZ!Box 5690 Pro",counts:{nodes:2,clients:5,connected:4,weak:1,wifi:3,lan:1},
+nodes:[{id:"m",name:"FRITZ!Box 5690 Pro",model:"FRITZ!Box 5690 Pro",firmware:"8.55",role:"master",client_count:3,wifi_count:2,lan_count:1,weak_count:0},
+{id:"r",name:"Repeater Obergeschoss",model:"FRITZ!Repeater 2400",role:"slave",client_count:1,wifi_count:1,lan_count:0,weak_count:1,uplink:{connection_type:"WLAN",band:"5 GHz",rx_mbps:866}}],
+clients:[
+{id:"1",name:"Pixel 10 Pro",mac:"AA:01",connected:true,node_id:"m",node_name:"FRITZ!Box 5690 Pro",connection_type:"WLAN",band:"5 GHz",channel:36,ssid:"Home",rx_mbps:866,tx_mbps:433,signal_dbm:-52,quality:"good",ip_addresses:["192.168.178.42"]},
+{id:"2",name:"Echo Nico",mac:"AA:02",connected:true,node_id:"m",node_name:"FRITZ!Box 5690 Pro",connection_type:"WLAN",band:"2.4 GHz",channel:6,ssid:"Home",rx_mbps:144,tx_mbps:72,signal_dbm:-66,quality:"fair",ip_addresses:["192.168.178.51"]},
+{id:"3",name:"NAS",mac:"AA:03",connected:true,node_id:"m",node_name:"FRITZ!Box 5690 Pro",connection_type:"LAN",rx_mbps:1000,tx_mbps:1000,quality:"good",ip_addresses:["192.168.178.10"]},
+{id:"4",name:"Kamera vorne",mac:"AA:04",connected:true,node_id:"r",node_name:"Repeater Obergeschoss",connection_type:"WLAN",band:"2.4 GHz",channel:6,ssid:"Home",rx_mbps:24,tx_mbps:24,signal_dbm:-84,quality:"weak",ip_addresses:["192.168.178.77"]},
+{id:"5",name:"Altes Tablet",mac:"AA:05",connected:false,quality:"offline",ip_addresses:[]}]};
+const card=document.getElementById("card");
+card.setConfig({type:"custom:mesh-atlas-card",entity:"sensor.mesh_topology",title:"Mesh Atlas"});
+card.hass={states:{"sensor.mesh_topology":{attributes:{topology}}}};
+</script>
