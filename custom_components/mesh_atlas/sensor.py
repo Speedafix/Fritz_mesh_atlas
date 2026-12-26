@@ -50,11 +50,6 @@ class MeshAtlasTopologySensor(MeshAtlasEntity, SensorEntity):
         data = self.coordinator.data.as_card_dict()
         if not self.coordinator.entry.options.get(CONF_SHOW_OFFLINE, True):
             data["clients"] = [c for c in data["clients"] if c[2]]
-        data["updated_at"] = (
-            self.coordinator.last_update_success_time.isoformat()
-            if self.coordinator.last_update_success_time
-            else None
-        )
         return {"topology": data}
 
 
