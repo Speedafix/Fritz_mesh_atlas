@@ -10,10 +10,8 @@ from xml.etree import ElementTree
 import aiohttp
 
 from .digest import authorization_header, parse_challenge
+from .soap import HOSTS_SERVICE_ID, mesh_soap_action, mesh_soap_body
 from .topology import MeshTopology, parse_topology
-
-HOSTS_SERVICE = "urn:LanDeviceHosts-com:serviceId:Hosts1"
-MESH_ACTION = "X_AVM-DE_GetMeshListPath"
 
 
 class MeshAtlasError(Exception):
@@ -73,21 +71,14 @@ class MeshAtlasClient:
 
     async def _async_mesh_list_path(self) -> str:
         control_url = await self._async_discover_control_url()
-        body = (
-            '<?xml version="1.0" encoding="utf-8"?>'
-            '<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" '
-            's:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">'
-            "<s:Body>"
-            f'<u:{MESH_ACTION} xmlns:u="{HOSTS_SERVICE}"/>'
-            "</s:Body></s:Envelope>"
-        )
+        body = mesh_soap_body()
         text = await self._async_request_text(
             "POST",
             control_url,
             data=body.encode(),
             headers={
                 "Content-Type": 'text/xml; charset="utf-8"',
-                "SOAPAction": f'"{HOSTS_SERVICE}#{MESH_ACTION}"',
+                "SOAPAction": mesh_soap_action(),
             },
         )
         try:
@@ -113,7 +104,7 @@ class MeshAtlasClient:
             if service.tag.rsplit("}", 1)[-1] != "service":
                 continue
             values = {child.tag.rsplit("}", 1)[-1]: (child.text or "").strip() for child in service}
-            if values.get("serviceId") == HOSTS_SERVICE and values.get("controlURL"):
+            if values.get("serviceId") == HOSTS_SERVICE_ID and values.get("controlURL"):
                 self._control_url = urljoin(f"{self._base_url}/", values["controlURL"])
                 return self._control_url
         # Documented service exists on mesh-capable firmware; this fallback is
